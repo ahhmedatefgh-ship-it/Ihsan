@@ -324,15 +324,15 @@ html.kd-chat.kids:not(.kd-wide) #cartBtn{display:grid!important;visibility:hidde
 /* phones, his chat: the same four round buttons in one row as on the games screen; only «pause» comes under them while he speaks (Atef) */
 html.kd-chat.kids:not(.kd-wide) .kd-tb{display:grid!important}html.kd-chat.kids:not(.kd-wide) [data-stage]>[data-voice] [data-a="mute"]{display:none!important}
 
-/* switch button: always under the logo on phones, the other Zaid's face, swap arrows, a label that slides out */
-.kd-tb.age{overflow:visible!important;padding:0!important}.kd-tb.age img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;object-fit:cover;background:#C9E5DF}.kd-tb.age img{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:perspective(260px) rotateY(0)}.kd-tb.age img.me{transform:perspective(260px) rotateY(180deg)}
-.kd-tb.age.say img{animation:kdfl 3.6s .5s cubic-bezier(.45,.05,.15,1)}.kd-tb.age.say img.me{animation-name:kdfm}
-@keyframes kdfl{0%{transform:perspective(260px) rotateY(0)}28%,62%{transform:perspective(260px) rotateY(180deg)}90%,to{transform:perspective(260px) rotateY(360deg)}}@keyframes kdfm{0%{transform:perspective(260px) rotateY(180deg)}28%,62%{transform:perspective(260px) rotateY(360deg)}90%,to{transform:perspective(260px) rotateY(540deg)}}
-.kd-tb.age em{position:absolute;right:-5px;bottom:-4px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#DDB465;color:#3A2A0C;box-shadow:0 0 0 2px #0F4A48;z-index:2}.kd-tb.age em svg{width:14px!important;height:14px!important;stroke-width:2.6;transition:transform .7s cubic-bezier(.45,.05,.15,1)}.kd-tb.age.say em svg{transform:rotate(360deg)}
-html body .kd-tb.age i:not(#q){position:absolute;left:0;top:50%;height:34px;margin-top:-17px;padding:0 14px 0 calc(100% + 10px);display:flex;align-items:center;border-radius:99px;background:#FFF7E6;color:#0F4A48;font:800 15px/1 KdBaloo,Tajawal,system-ui,sans-serif!important;white-space:nowrap;z-index:-1;pointer-events:none;box-shadow:0 5px 14px rgba(0,20,22,.3);clip-path:inset(0 100% 0 0 round 99px);opacity:0;transition:clip-path .55s cubic-bezier(.45,.05,.15,1),opacity .3s}html body .kd-tb.age.say i:not(#q){clip-path:inset(0 0 0 0 round 99px);opacity:1}
-html.kd-wide body .kd-tb.age i:not(#q){top:calc(100% + 5px);margin:0;height:29px;padding:0 12px;font-size:14px!important}
+/* switch button: always under the logo on phones; the Zaid of now in front, the other one behind him, and they change places (Atef's choice 6) */
+html body .kd-tb.age:not(#q){overflow:visible!important;padding:0!important;width:auto!important;min-width:0!important;aspect-ratio:1.36;border:0!important;border-radius:99px;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html body .kd-tb.age::before,html body .kd-tb.age::after{display:none!important}
+.kd-tb.age b{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;z-index:1;transform:translate(54%,-9%) scale(.74);transition:transform .7s cubic-bezier(.45,.05,.15,1)}.kd-tb.age b.me{z-index:2;transform:none}
+.kd-tb.age img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#C9E5DF;box-shadow:0 0 0 2px #FFF7E6,0 3px 8px rgba(0,20,22,.4)}
+.kd-tb.age.say b{animation:kdsb 4.4s .2s both}.kd-tb.age.say b.me{animation-name:kdsf}
+@keyframes kdsf{0%,90%,to{z-index:2;transform:none;animation-timing-function:ease-in}10%{z-index:2;transform:translate(-18%,0) scale(.88);animation-timing-function:ease-out}10.1%{z-index:1}24%,66%{z-index:1;transform:translate(54%,-9%) scale(.74);animation-timing-function:ease-in}76%{z-index:1;transform:translate(78%,-2%) scale(.82);animation-timing-function:ease-out}76.1%{z-index:2}}
+@keyframes kdsb{0%,90%,to{z-index:1;transform:translate(54%,-9%) scale(.74);animation-timing-function:ease-in}10%{z-index:1;transform:translate(78%,-2%) scale(.82);animation-timing-function:ease-out}10.1%{z-index:2}24%,66%{z-index:2;transform:none;animation-timing-function:ease-in}76%{z-index:2;transform:translate(-18%,0) scale(.88);animation-timing-function:ease-out}76.1%{z-index:1}}
 html.kids.kb .kd-tb.age,html.kids.kbfix .kd-tb.age{display:none!important}
-@media (prefers-reduced-motion:reduce){.kd-tb.age.say img{animation:none}.kd-tb.age em svg,html body .kd-tb.age i:not(#q){transition:none}}
+@media (prefers-reduced-motion:reduce){.kd-tb.age.say b{animation:none!important}.kd-tb.age b{transition:none}}
 /* phones: whose turn it is stands above the panel, the games take its place and are drawn larger */
 .kd.kd-phn.home .kd-hd.tr{display:none}
 .kd-tn{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:42px;padding:0 6px;border-radius:99px;background:rgba(8,52,52,.86);color:#fff;white-space:nowrap}html body .kd-tn>b:not(#q){font-family:KdBaloo,Tajawal,system-ui,sans-serif!important;font-weight:800;font-size:16px;line-height:1.2}
@@ -344,4 +344,10 @@ html.kids.kd-home:not(.kd-wide) .composer{opacity:0!important;pointer-events:non
 .kd.kd-phn.home{padding-bottom:0}.kd.kd-phn.home .kd-ws{padding-bottom:12px}.kd.kd-phn.home .kd-cds{padding:0!important}
 @media (max-width:899px){.kd.kd-phn.home .kd-cds{margin:0 -6px}.kd.kd-phn.home .kd-cds .kd-cd{height:54px}.kd.kd-phn.home .kd-cds .kd-cd svg{width:26px;height:26px}}
 @media (max-width:899px){.kd.kd-phn.home .kd-cds .kd-cd{padding:2px 2px 4px!important}.kd.kd-phn.home .kd-cds .kd-cd svg{width:23px;height:23px;margin-top:1px}html body .kd.kd-phn.home .kd-cds .kd-cd b:not(#q){font-size:11.5px;line-height:1.02;min-height:2.05em}}
-html:not(.kd-wide) body .kd-tb.age i:not(#q){font-size:14px!important;height:32px;margin-top:-16px;padding-inline:12px 12px;padding-left:calc(100% + 8px)}
+/* the chat's welcome and title: one text for grown-ups, a shorter one for children */
+html:not(.kids) .kd-ki,html.kids .kd-gr{display:none!important}
+/* while one Zaid changes into the other the sound buttons have no place yet: they wait (they used to flash behind the logo) */
+html.kd-turn [data-stage]>[data-voice],html.kd-back [data-stage]>[data-voice],html.kd-hold [data-stage]>[data-voice]{visibility:hidden!important}
+html.kd-wide body .kd-tb.age:not(#q){margin-right:10px!important}
+/* «استعد» stands exactly in the middle of the chat's panel (Atef) */
+.kd.home.kd-cp{padding:0!important;display:grid!important;place-content:center;place-items:center}.kd.home.kd-cp>.kd-cap{margin:0!important;padding:0 18px!important;position:static!important;text-align:center}

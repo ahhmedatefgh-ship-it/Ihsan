@@ -1905,7 +1905,7 @@ html body .intro.intro.intro.intro.stillpaint .i-nasser .i-fig .i-canvas{
   <section class="talk glass dark" aria-label="المحادثة">
     <div class="who">
       <span class="face"><img src="85132ad69b.webp" alt=""></span>
-      <div><b data-t="name"></b><small data-t="role"></small></div>
+      <div><b data-t="name"></b><small class="kd-gr" data-t="role"></small><small class="kd-ki" data-t="kidsRole"></small></div>
       <div class="status" data-status><span class="bars"><i></i><i></i><i></i><i></i></span><span data-statustext></span></div>
     </div>
     <div class="thread" data-thread aria-live="polite"></div>
@@ -1927,7 +1927,7 @@ window.CONCEPT = {
     return s;
   },
   msg:{
-    welcome:(m,H) => `<article class="m first"><h3>${H.t("welcomeH").replace(/(زيد،|Zaid,)\s/, "$1<br class=\"wbr\"> ").replace(/(الذكي في دار|assistant)\s/, "$1<br class=\"wbrL\"> ")}</h3><p>${H.t("welcome")}</p><button class="tchip tour-cta" data-a="tour">${H.ICON.route}<span>${H.t("tourChip")}</span></button><ul class="qs-in" data-qlist></ul></article>`,
+    welcome:(m,H) => `<article class="m first"><h3 class="kd-ki">${H.t("kidsH")}</h3><p class="kd-ki">${H.t("kidsP")}</p><h3 class="kd-gr">${H.t("welcomeH").replace(/(زيد،|Zaid,)\s/, "$1<br class=\"wbr\"> ").replace(/(الذكي في دار|assistant)\s/, "$1<br class=\"wbrL\"> ")}</h3><p class="kd-gr">${H.t("welcome")}</p><button class="tchip tour-cta" data-a="tour">${H.ICON.route}<span>${H.t("tourChip")}</span></button><ul class="qs-in" data-qlist></ul></article>`,
     user:(m,H) => `<div class="u">${m.text[H.lang()]}</div>`,
     userqr:(m,H) => `<div class="u">${H.ICON.qr}<span>${H.t("scannedChip")}</span></div>`,
     typing:(m,H) => `<article class="m">${by(H)}<p>${H.t("processing")} <span class="dots"><i></i><i></i><i></i></span></p></article>`,
@@ -2026,6 +2026,7 @@ const T = {
     scanSub:"وجّه الكاميرا إلى رمز QR بجانب أي قطعة لتتعرّف عليها وتحفظها وتشاركها",
     pause:"إيقاف مؤقت", resume:"متابعة", mute:"كتم الصوت", unmute:"تشغيل الصوت",
     speaking:"زيد يتحدث…", listening:"زيد يستمع…", pausedS:"متوقف مؤقتًا", idle:"اضغط وتحدّث",
+    kidsRole:"صديقك في المعرض", kidsH:"أهلًا بك، أنا زيد.", kidsP:"هيا نتعرّف على المعرض معًا. اسألني عمّا تحب، وسأجيبك فورًا.",
     welcomeH:"مرحبًا بك! أنا زيد، مساعدك الذكي في دار الآثار الإسلامية.",
     welcome:"اسألني عن معرض «الإحسان: صناعة الجمال في المساجد»، أو امسح رمز أي قطعة لتتعرّف عليها.",
     micReply:"أنا أسمعك. اختر سؤالًا، أو امسح رمز قطعة لنبدأ.", micDenied:"الميكروفون مقفول لهذا الموقع. اضغط على أيقونة القفل بجانب الرابط واسمح بالميكروفون، ثم أعد المحاولة.", micNone:"لم أسمع شيئًا. اضغط على الميكروفون وتحدّث بعده مباشرة.", micFrame:"الميكروفون لا يعمل داخل هذه المعاينة. افتح الرابط مباشرة في Safari أو Chrome.", micSiri:"لتفعيل الصوت على iPhone: الإعدادات ← عام ← لوحة المفاتيح ← فعّل الإملاء، ثم أعد المحاولة.", micService:"خدمة التعرف على الصوت غير متاحة في هذا المتصفح. جرّب Chrome أو Safari.", micNet:"التعرف على الصوت يحتاج إلى اتصال بالإنترنت.",
@@ -2055,6 +2056,7 @@ const T = {
     scanSub:"Point your camera at the QR code beside any piece to learn about it, save it and share it",
     pause:"Pause", resume:"Resume", mute:"Mute voice", unmute:"Unmute voice",
     speaking:"Zaid is speaking…", listening:"Zaid is listening…", pausedS:"Paused", idle:"Tap to talk",
+    kidsRole:"Your friend at the exhibition", kidsH:"Hello, I'm Zaid.", kidsP:"Let's explore the exhibition together. Ask me about anything you like, and I'll answer right away.",
     welcomeH:"Welcome! I'm Zaid, your smart assistant at Dar al-Athar al-Islamiyyah.",
     welcome:"Ask me about Ihsan: The Making of Beauty in Mosques, or scan the code of any piece to learn about it.",
     micReply:"I'm listening. Pick a question, or scan a piece's code to begin.", micDenied:"The mic is blocked for this site. Tap the lock icon next to the address, allow the microphone, then try again.", micNone:"I didn't hear anything. Tap the mic and speak right after.", micFrame:"The mic can't work inside this preview. Open the link directly in Safari or Chrome.", micSiri:"To use voice on iPhone: Settings › General › Keyboard › turn on Dictation, then try again.", micService:"Speech recognition isn't available in this browser. Try Chrome or Safari.", micNet:"Speech recognition needs an internet connection.",
