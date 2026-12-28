@@ -2470,6 +2470,7 @@ const video = $("#nvideo");
 // Arabic-only clips; a missing file simply leaves the still portrait and the text pacing as they are
 // welcome plays when the app opens upright on a phone (the laptop has its own opening); typed answers any question that is not one of the suggested ones
 const CLIPS = { welcome:{ar:"welcome-phone.mp4"}, typed:{ar:"reply-typed-question.mp4"} };
+window.KD_APP = { S, CLIPS, playClip, renderControls, toggleMic, stopListening, tell:(q, a, then) => { push({type:"user", text:q}); think(() => { speak(a); then && then(); }); } };   // for kids/kids.js: the welcome after a restart, the microphone, a reply from Zaid
 const clipOn = () => video && video.classList.contains("live");
 
 /* Clips come as "stacked alpha" MP4s: Zaid's colour on top, his cut-out (grey) underneath.
@@ -3594,13 +3595,13 @@ function reset(){
 // the page always fills exactly what is visible: with the keyboard up, iOS pans the page, so follow its offset too
 // With the keyboard up nothing is squeezed: the page keeps its full height, and only the chat panel, the composer and an
 // open sheet slide up by the keyboard's height (iPhone Safari also floats its address bar above the keyboard: clear it too)
-const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IOS = (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) && CSS.supports("-webkit-touch-callout", "none");   // a real iPhone or iPad, not a phone preview on a computer (that one has no keyboard to make room for)
 let appH0 = 0, appW = innerWidth, kbWas = false; let appShrinkOK = false, appShrinkT = 0;
 // Keyboard on phones. The rise starts the moment a field is focused (with the keyboard height remembered from last
 // time on this phone), so the chat travels together with the keyboard instead of waiting for it; the real height
 // corrects it as soon as the browser reports it.
 const PHONE = matchMedia("(max-width:899px) and (orientation:portrait), (max-width:899px) and (min-height:541px), (orientation:portrait) and (max-width:1100px)");
-let kbGuess = 0; try{ kbGuess = +localStorage.getItem("ihsan-kbh2") || 0; }catch(e){}   // last keyboard height on this phone
+let kbGuess = 0; try{ kbGuess = +localStorage.getItem("ihsan-kbh3") || 0; }catch(e){}   // last keyboard height on this phone
 let kbOffT = 0;
 const kbExtra = () => IOS && !navigator.standalone ? 54 : 12;          // iPhone Safari floats its address bar above the keyboard
 const kbFreeze = () => {                                               // the chat card and its bar, measured exactly where they stand now
@@ -3661,7 +3662,7 @@ const setAppH = (fromTrack) => {
   R.setProperty("--app-h", appH0 + "px"); R.setProperty("--app-top", "0px"); R.setProperty("--vv-h", Math.round(h) + "px");
   if (kb){
     const visBottom = Math.round(top + h) - kbExtra();            // lowest point still visible above the keyboard and what iOS floats on it
-    const kh = appH0 - h; if (kh > 150 && kh < appH0 * .7){ kbGuess = kh; try{ localStorage.setItem("ihsan-kbh2", String(Math.round(kh))); }catch(e){} }
+    const kh = appH0 - h; if (kh > 150 && kh < appH0 * .7){ kbGuess = kh; try{ localStorage.setItem("ihsan-kbh3", String(Math.round(kh))); }catch(e){} }
     clearTimeout(kbOffT); if (document.activeElement.closest(".composer")) kbFreeze(); kbRise(visBottom, h);
   } else if (!typing && (D.classList.contains("kb") || D.classList.contains("kbfix"))) kbSink();
   kbWas = kb || (kbWas && !typing && h < appH0 - 120);
@@ -3728,13 +3729,13 @@ document.addEventListener("focusin", (e) => {
   if (!PHONE.matches || !e.target.matches || !e.target.matches("input,textarea")) return;
   const tapped = kbTapEl && (kbTapEl === e.target || e.target.contains(kbTapEl) || (kbTapEl.closest && kbTapEl.closest("label,.composer") && kbTapEl.closest("label,.composer").contains(e.target))) && performance.now() - kbTapT < 800;
   if (!tapped) return;                                                   // a scripted focus brings no keyboard: move nothing
-  clearTimeout(kbOffT); if (e.target.closest(".composer")) kbFreeze();
+  clearTimeout(kbOffT); if (e.target.closest(".composer") && (IOS || !/Win|Mac/.test(navigator.platform))) kbFreeze();
   const guess = kbGuess > 0 ? kbGuess : (IOS ? Math.round(appH0 * .44) : 0);   // first time on an iPhone: a typical keyboard
   if (guess > 0 && !document.documentElement.classList.contains("kb")){ const vh = appH0 - guess; kbRise(vh - kbExtra(), vh); }
   kbTrack(900);
   setTimeout(setAppH, 60);
   // no on-screen keyboard after all (hardware keyboard): settle back down
-  setTimeout(() => { const vv = window.visualViewport; if (vv && vv.height >= appH0 - 120 && document.documentElement.classList.contains("kb")) kbSink(); }, 1200);
+  setTimeout(() => { const vv = window.visualViewport; if (vv && vv.height >= appH0 - 120 && document.documentElement.matches(".kb,.kbfix")) kbSink(); }, 1200);
 });
 // ?kbdebug: live numbers on the phone itself, to see exactly what the browser reports while the keyboard is up
 const KBDBG = /[?&#]kbdebug/.test(location.search + location.hash);
@@ -4206,5 +4207,12 @@ addEventListener("load", () => {
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 })();
 </script>
+<!-- زيد الأطفال -->
+<link rel="stylesheet" href="kids/kids.css">
+<script src="kids/kids-data.js"></script>
+<script src="kids/kids-voice.js"></script>
+<script src="kids/kids-morph.js"></script>
+<script src="kids/kids-world.js"></script>
+<script src="kids/kids.js"></script>
 </body>
 </html>
