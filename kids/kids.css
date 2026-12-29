@@ -193,7 +193,7 @@ html.kids.kbfix.kb .talk{height:min(var(--talk-h0,50vh),calc(var(--kb-maxh,100vh
 
 /* the four cards: in the app's own row on wide screens, a small row under the games on phones */
 .kd-li{display:none;min-width:0}html.kd-cards .stage .qs:not(.kd-rg)>li,.stage .qs.kd-rg.k>li{display:none!important}html.kd-cards .stage .qs:not(.kd-rg)>li.kd-li,.stage .qs.kd-rg.k>li.kd-li{display:block!important}
-html.kd-cards .stage .qs:not(.kd-rg),.stage .qs.kd-rg.k{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html.kd-cards .stage .qs:not(.kd-rg),.stage .qs.kd-rg.k{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .kd-cd{position:relative;width:100%;height:100%;min-height:104px;padding:8px 5px 9px!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:20px;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 50%),rgba(0,57,56,.78)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;touch-action:manipulation;transition:transform .2s var(--ease-out),border-color .2s}
 .kd-cd svg{flex:0 1 66px;min-height:0;width:66px;height:66px;overflow:visible;filter:drop-shadow(0 4px 4px rgba(0,20,22,.35));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 html body .kd-cd b:not(#q),html body .kd .kd-tx:not(#q),html body .kd .kd-h2 b:not(#q){font-family:KdBaloo,Tajawal,system-ui,sans-serif!important;font-weight:800}
@@ -201,11 +201,11 @@ html body .kd-cd b:not(#q),html body .kd .kd-tx:not(#q),html body .kd .kd-h2 b:n
 html[dir=ltr] .kd-cd b{font-size:clamp(12px,1.12vw,18px)}
 .kd-cd.on{border-color:#E6C27A!important;box-shadow:inset 0 0 0 1px #E6C27A}.kd-cd:active{transform:scale(.96)}.kd-cd:focus-visible{outline:3px dashed #FFE08A;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.kd-cd:hover{transform:translateY(-4px)}.kd-cd:hover svg{transform:scale(1.12) rotate(-4deg)}}
-.kd-cds{display:none}.kd.kd-phn .kd-cds{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 4px 4px}
+.kd-cds{display:none}.kd.kd-phn .kd-cds{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:4px 4px 4px}
 .kd.kd-phn .kd-cd{min-height:72px;height:clamp(72px,9.2vh,170px);border-radius:16px;padding:5px 2px 6px!important;gap:2px}.kd.kd-phn .kd-cd svg{flex-basis:44px;width:clamp(42px,5.4vh,96px);height:clamp(42px,5.4vh,96px);flex-basis:auto}.kd.kd-phn .kd-cd b{font-size:clamp(11.5px,3.25vw,24px)}
 html[dir=ltr] .kd.kd-phn .kd-cd b{font-size:clamp(10.5px,2.8vw,22px)}
 @media (max-width:400px) and (max-height:700px){.kd.kd-phn .kd-hd{min-height:30px}.kd.kd-phn .kd-cd{min-height:62px;height:62px}.kd.kd-phn .kd-cd svg{width:36px;height:36px}.kd.kd-phn .kd-hey{font-size:19px}}
-/* the child's screen has no tour, no scan and no suggested questions; the field of the games screen is for typing only */
+/* the child's screen has no tour and no suggested questions; scanning has its own card (Atef, 29 Dec); the field of the games screen is for typing only */
 html.kids .thread .qs-in,html.kids .tour-cta,html.kids .composer .c-scan,html.kd-home.kids .composer .c-mic,html.kd-home.kids .composer .c-where{display:none!important}
 /* حول العالم and صندوق المفاجآت */
 .kd-h2{flex:none;display:flex;align-items:center;gap:12px;min-height:46px}.kd-h2 b{font-size:25px;line-height:1.3;white-space:nowrap}
@@ -298,10 +298,6 @@ html body .kd .kd-cr b:not(#q){font-family:KdBaloo,Tajawal,system-ui,sans-serif!
 .kd-ry{position:absolute;inset:-40%;opacity:0;transition:opacity .9s;background:repeating-conic-gradient(rgba(255,226,150,.34) 0deg,rgba(255,226,150,0) 6deg 24deg,rgba(255,226,150,.34) 30deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}.won .kd-ry{opacity:1}
 html body .kd .kd-mn:not(#q){position:absolute;left:0;right:0;bottom:9px;text-align:center;font-family:KdBaloo,Tajawal,system-ui,sans-serif!important;font-weight:800;font-size:26px;line-height:1.3;color:#FFE9B8;text-shadow:0 2px 8px rgba(0,20,20,.8);opacity:0;transition:opacity .5s .3s}html body .kd .won .kd-mn:not(#q){opacity:1}html body .kd.kd-phn .kd-mn:not(#q){font-size:21px;bottom:5px}
 .kd-br{position:absolute;left:0;top:0;width:86px;pointer-events:none;z-index:6;filter:drop-shadow(0 8px 6px rgba(20,10,0,.45));opacity:0}
-.kd .kd-sc_{position:absolute;inset:0;width:100%;height:100%;z-index:8;background:radial-gradient(circle,#1c6460,#0b3b3b);cursor:pointer;transition:opacity .4s}.kd-sc_ canvas,.kd-sc_ .fr{position:absolute;left:50%;top:40%;height:60%;width:auto;transform:translate(-50%,-50%)}.kd-sc_ canvas{aspect-ratio:1}.kd-sc_ .fr{aspect-ratio:1.15}.kd-sc_ .fr path{fill:none;stroke:#F3D596;stroke-width:5;stroke-linecap:round}
-.kd-sc_ .ic{position:absolute;left:50%;top:40%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#FFF7E6;color:#0F4A48;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,20,22,.4)}.kd-sc_ .ic svg{width:32px;height:32px}.kd.kd-phn .kd-sc_ .ic{width:48px;height:48px;margin:-24px}.kd.kd-phn .kd-sc_ .ic svg{width:27px;height:27px}
-.kd-sc_ u{position:absolute;left:10%;right:10%;top:0;height:4px;border-radius:4px;background:#F3D596;box-shadow:0 0 20px 6px rgba(243,213,150,.7);opacity:0}
-html body .kd .kd-sc_ em:not(#q){position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-family:KdBaloo,Tajawal,system-ui,sans-serif!important;font-weight:800;font-style:normal;background:linear-gradient(#E6C27A,#D3A652);color:#3A2A0C;padding:7px 20px;border-radius:99px;font-size:17px;line-height:1.35;white-space:nowrap}html body .kd.kd-phn .kd-sc_ em:not(#q){font-size:15.5px;padding:5px 16px;bottom:9px}
 .kd-tg{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.kd-tg div{height:52px;border-radius:15px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background .4s,color .4s}.kd-tg .on{background:linear-gradient(#FFFBF0,#F6E9CC);color:#0F4A48;box-shadow:0 4px 0 rgba(0,25,26,.3)}
 html body .kd .kd-tg small:not(#q),html body .kd .kd-tg b:not(#q){font-family:KdBaloo,Tajawal,system-ui,sans-serif!important;font-weight:800;line-height:1.2;color:inherit}html body .kd .kd-tg small:not(#q){font-size:12.5px;opacity:.75}html body .kd .kd-tg b:not(#q){font-size:15.5px}.kd.kd-phn .kd-tg{gap:7px}.kd.kd-phn .kd-tg div{height:44px}html body .kd.kd-phn .kd-tg b:not(#q){font-size:12.8px}html body .kd.kd-phn .kd-tg small:not(#q){font-size:11px}
 /* the sand must not change its size when Zaid's words take two lines */
