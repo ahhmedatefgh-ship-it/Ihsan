@@ -62,23 +62,23 @@ build:["اسحب كل جزء إلى مكانه حتى تكتمل القطعة.",
 let mute = false; const no_ = () => {}, fx = {tap:no_, ok:no_, no:no_, win:no_, snap:no_};
 
 const el = document.createElement("section"); el.className = "kd glass dark"; el.hidden = true; el.setAttribute("aria-label", "زيد الأطفال"); document.body.appendChild(el);
-/* ---------- young Zaid's voice: one audio element, unlocked by the first tap (iPhone) ----------
-   Game lines are short files (KD_VOICE). In the chat the app plays its own clips; their sound is swapped for the young version. */
-const vo = new Audio(); vo.preload = "auto"; let queue = [], clip = false, spoke = null;
+/* ---------- the voice: one audio element, unlocked by the first tap (iPhone) ----------
+   Game lines are short files (KD_VOICE) in Zaid's own natural voice; in the chat the app plays its own clips as they are.
+   The higher child's voice was taken out of the demo (Atef, 29 Dec). */
+const vo = new Audio(); vo.preload = "auto"; let queue = [], spoke = null;
 const VO = window.KD_VOICE || {}, vkeys = Object.keys(VO).sort((a, b) => b.length - a.length);
 const talking = on => el.classList.toggle("sp", on);
-const hush = () => { spoke = null; queue = []; clip = false; vo.onended = null; vo.pause(); talking(false); if (window.speechSynthesis) speechSynthesis.cancel(); };
-const next = () => { const f = queue.shift(); if (!f){ talking(false); const c = spoke; spoke = null; c && c(); return; } vo.src = U(K + "voice/" + f + ".mp3"); vo.muted = mute; vo.onended = next; const p = vo.play(); talking(true); p && p.catch(() => talking(false)); };
-let chain = false; function speak(t){ if (chain && !L() && !vo.paused && !vo.ended && !clip) queue = []; else hush(); const go_ = chain; chain = false; t = (t || "").trim(); if (!t) return;
-  if (L()){ const y = window.speechSynthesis, v = y && y.getVoices().find(v => /^en/i.test(v.lang)); if (!v || mute) return; const u = new SpeechSynthesisUtterance(t); u.voice = v; u.pitch = 1.25; y.speak(u); return; }
+const hush = () => { spoke = null; queue = []; vo.onended = null; vo.pause(); talking(false); if (window.speechSynthesis) speechSynthesis.cancel(); };
+const next = () => { const f = queue.shift(); if (!f){ talking(false); const c = spoke; spoke = null; c && c(); return; } quiet(); vo.src = U(K + "voice/" + f + ".mp3"); vo.muted = mute; vo.onended = next; const p = vo.play(); talking(true); p && p.catch(() => talking(false)); };
+let chain = false; function speak(t){ if (chain && !L() && !vo.paused && !vo.ended) queue = []; else hush(); const go_ = chain; chain = false; t = (t || "").trim(); if (!t) return;
+  if (L()){ const y = window.speechSynthesis, v = y && y.getVoices().find(v => /^en/i.test(v.lang)); if (!v || mute) return; const u = new SpeechSynthesisUtterance(t); u.voice = v; y.speak(u); return; }
   while (t){ const k = vkeys.find(k => t.startsWith(k)); if (!k) break; queue.push(VO[k]); t = t.slice(k.length).trim(); } if (go_ && !vo.paused && !vo.ended) return; next(); }
 const SIL = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
 const unlock = () => { vo.src = SIL; const p = vo.play(); p && p.catch(() => {}); };
-const nv = $("#nvideo"), CL = {"answer-story":14.36,"answer-what-to-see":16.56,"answer-how-to-explore":12.6,"reply-typed-question":6.7,"scan-iznik-tile":6.8,"scan-mosque-lamp":7.72,"welcome-phone":14.567};
+const nv = $("#nvideo");
 const appMute = () => { const b = $('[data-a="mute"]'); return !!b && b.getAttribute("aria-pressed") === "true"; }, kidsOn = () => R.classList.contains("kids");
-nv.addEventListener("playing", () => { if (!kidsOn()) return; nv.muted = true; const d = nv.duration, n = Object.keys(CL).sort((a, b) => Math.abs(CL[a] - d) - Math.abs(CL[b] - d))[0], u = U(K + "voice/" + n + ".mp3"); queue = []; vo.onended = null; if (clip !== n || !vo.src){ vo.src = u; clip = n; } vo.muted = appMute(); try{ vo.currentTime = nv.currentTime; }catch(e){} const p = vo.play(); p && p.catch(() => {}); });
-["pause", "ended", "emptied"].forEach(e => nv.addEventListener(e, () => { if (kidsOn() && clip){ vo.pause(); if (e !== "pause") clip = false; } }));
-nv.addEventListener("volumechange", () => { if (kidsOn() && !nv.muted) nv.muted = true; if (kidsOn() && clip) vo.muted = appMute(); });
+// only one of them speaks at a time: a clip in the chat ends a game line
+nv.addEventListener("playing", () => { if (kidsOn() && !vo.paused) hush(); });
 
 /* ---------- the panel: stands exactly where the chat stands; on phones a game fills the screen ---------- */
 document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="kdArch" clipPathUnits="objectBoundingBox"><path d="M.5 0C.55 .055 .64 .075 .75 .11C.9 .155 1 .2 1 .33V.95Q1 1 .93 1H.07Q0 1 0 .95V.33C0 .2 .1 .155 .25 .11C.36 .075 .45 .055 .5 0Z"/></clipPath></svg>');
@@ -258,7 +258,7 @@ const setWords = () => { const d = L() ? 1 : -1, wd = t => t.getComputedTextLeng
     if (k === "guess" || k === "find"){ const f = $(".full", b), l = wd($$(".last", b)[0]), W = wd(f), c = k === "find" ? (L() ? 80 : 108) : 100, e = c + d * (W / 2 - l / 2); X(b, ".full", c); X(b, ".last", e); if (k === "guess"){ const w = Math.max(54, l + 12); $(".cd", b).setAttribute("x", e - w / 2 + d * 3); $(".cd", b).setAttribute("width", w); $(".hint", b).setAttribute("x", e); $(".qm", b).setAttribute("x", e + d * 3); } else $(".lp", b).setAttribute("transform", `translate(${L() ? e + 15 : e - 4} ${L() ? 84 : 80})`); }
     else { const n = k === "build" ? 3 : 2, w = [...Array(n)].map((_, i) => wd($(".l" + i, b))), W = w.reduce((p, q) => p + q), c = k === "color" ? 100 - d * 13 : 100; let x = c - d * W / 2; w.forEach((q, i) => { X(b, ".l" + i, x + d * q / 2); x += d * q; }); if (k === "color") $(".bp", b).setAttribute("transform", `translate(${x + d * 9} 59) rotate(${d * 14}) scale(.86)`); }
     const q = $(".kd-wd", b), g = q.parentNode, bb = q.getBBox(); if (bb.width) g.setAttribute("transform", `translate(${(100 - bb.x - bb.width / 2).toFixed(1)} 0)`); }); };
-function menu(first){
+function menu(first){ if (screen_ === "chat") quiet();
   soft = screen_ === "chat"; const said = first && !vo.paused && !vo.ended;
   { const g = !el.hidden && !["menu", "chat", ""].includes(screen_); clear(said); bub = g && !matchMedia("(prefers-reduced-motion:reduce)").matches ? {open:false, cv:$$("canvas", el)} : null; } screen_ = "menu"; state("home"); cardsOn(); tabsOn();
   draw(`${trip ? `<div class="kd-hd tr">${chip(0)}<p class="kd-hey">${T(S.turnOf)}${T(S.team[tm])}</p>${chip(1)}</div>` : `<div class="kd-hd"><p class="kd-hey">${T(S.pick)}</p>${total ? score() : ""}</div>`}<div class="kd-ws">${G.map(([k, n, d]) => `<button class="kd-w" data-g="${k}" aria-label="${T(n)}. ${T(d)}"><svg viewBox="0 0 200 150" direction="${L() ? "ltr" : "rtl"}"><g>${word(k)}</g></svg></button>`).join("")}</div><div class="kd-cds">${cards()}</div>`);
@@ -464,8 +464,8 @@ carpets:["ستجدها في قاعة السجاد، في الجناح الأيم
 const both = f => ({ar:f(0), en:f(1)});
 const whereIs = d => { const A = window.KD_APP; if (!A) return; unlock(); chat(); const me = turn; A.tell(both(i => i ? `Where is the ${d[0][1].toLowerCase()}?` : `أين أجد «${d[0][0]}»؟`), both(i => HALL[d[3]][i]), () => { if (me === turn && screen_ === "chat"){ speak(T(HALL[d[3]])); vo.muted = appMute(); } }); };
 // his voice here is not one of the app's clips: the app's mute button, its microphone and a new question must reach it too
-document.addEventListener("click", e => { if (!kidsOn() || screen_ !== "chat" || !e.target.closest) return; if (e.target.closest('[data-a="mute"]')) setTimeout(() => { if (mute !== appMute()) setMute(appMute()); vo.muted = mute; }, 30); else if (e.target.closest('[data-composer] button,[data-a="pause"]') && !clip) hush(); }, true);
-document.addEventListener("keydown", e => { if (e.key === "Enter" && kidsOn() && screen_ === "chat" && !clip && e.target.matches && e.target.matches("[data-composer] input")) hush(); }, true);
+document.addEventListener("click", e => { if (!kidsOn() || screen_ !== "chat" || !e.target.closest) return; if (e.target.closest('[data-a="mute"]')) setTimeout(() => { if (mute !== appMute()) setMute(appMute()); vo.muted = mute; }, 30); else if (e.target.closest('[data-composer] button,[data-a="pause"]')) hush(); }, true);
+document.addEventListener("keydown", e => { if (e.key === "Enter" && kidsOn() && screen_ === "chat" && e.target.matches && e.target.matches("[data-composer] input")) hush(); }, true);
 
 function box(){
   sheet("bx_", T(CARDS[2][1]), `<canvas class="sp"></canvas><div class="stg shk" role="button" tabindex="0" aria-label="${T(["افتح الصندوق","Open the box"])}">${KD_BOX[0]}<i class="ray_"></i><img class="pc_" alt="">${KD_BOX[1]}</div><p class="hint_ kd-tx">${T(["المس الصندوق!","Touch the box!"])}</p><div class="bt_" aria-live="polite"><p class="n kd-tx"></p><p class="w kd-tx"></p><p class="t kd-tx"></p></div>`,
@@ -535,12 +535,18 @@ function world(){
 // 5 seconds in every case (also in English, which has no recording, and after the opening of wide screens).
 let rdy = 0; const whenReady = f => { clearInterval(rdy); let n = 0, seen = 0; const t = rdy = setInterval(() => { const a = document.activeElement, off = $(".intro") || R.classList.contains("intro-on") || kidsOn() || R.classList.contains("kd-hold"), on = off || !nv.paused && !nv.ended || a && a.matches && a.matches("input,textarea");
   if (!off) seen++; n = on ? 0 : n + 1; if (n >= 5 && seen >= 25){ clearInterval(t); f(); } }, 200); };
-// «restart» = a new visitor: adult Zaid comes back, says his welcome again, then the question
+// the welcome on the chat screen, then the question
 const greet = () => { let n = 0; const t = setInterval(() => { if ((kidsOn() || R.classList.contains("kd-hold")) && ++n < 60) return; clearInterval(t);
   const A = window.KD_APP; try{ if (A && nv.paused && A.S.history.length < 2 && A.playClip(A.CLIPS.welcome)){ A.S.speaking = {msg:null, timer:null}; A.renderControls(); } }catch(e){ console.warn("welcome", e); } whenReady(ask); }, 100); };
-document.addEventListener("ihsan:reset", () => { total = 0; R.classList.remove("kd-adult"); if (kidsOn()) close(); setTimeout(greet, 300); });
+// «restart» = a new visitor: the WHOLE visit starts again (the opening, Zaid's welcome, the age question), from either Zaid (Atef, 29 Dec).
+// The page itself starts again: the touch that lifts the opening is also what lets him speak with his voice on an iPhone.
+document.addEventListener("ihsan:reset", () => { clearInterval(rdy); hush(); quiet(); const f = $(".field"), c = document.createElement("div"); c.className = "kd-new"; if (f) c.append(f.cloneNode(true)); document.body.append(c); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("on"))); setTimeout(() => location.reload(), still() ? 60 : 460); });
 document.addEventListener("ihsan:lang", () => { ageT(); dock(true); if (kidsOn()) tabsOn(); if (!pop.hidden) $("[data-visit]", pop) ? askVisit() : ask(); gmText(); if (el.hidden) return; screen_ === "menu" || screen_ === "end" ? menu() : play(screen_); });
-whenReady(ask);
+// wide screens: after the opening (raised hands, QR) he goes back to his place and says his welcome there too, then the question (Atef, 29 Dec).
+// The first touch on the opening also prepares that clip, so the browser lets him speak a few seconds later.
+if ($(".intro:not(.ph-intro)")){ const ev = ["pointerdown","click","keydown"], off_ = () => ev.forEach(e => removeEventListener(e, wake, true)), wake = e => { const A = window.KD_APP; if ($(".intro") && A && A.primeClip) A.primeClip(A.CLIPS.welcome); if (e.type !== "pointerdown") off_(); }; ev.forEach(e => addEventListener(e, wake, true));
+  const t = setInterval(() => { if ($(".intro") || R.classList.contains("intro-on")) return; clearInterval(t); off_(); greet(); }, 100); }
+else whenReady(ask);
 // the app's own small portraits show young Zaid while he is the guide
 const fs = document.createElement("style"); fs.textContent = `html.kids .by img,html.kids .who .face img,html.kids .msg .face img{content:url("${U("zaid-young-face.webp")}")}`; document.head.append(fs);
 new MutationObserver(place).observe(R, {attributes:true, attributeFilter:["class"]});
