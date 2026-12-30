@@ -2045,7 +2045,7 @@ const T = {
     camIdle:"وجّه الكاميرا نحو رمز QR وسيُقرأ تلقائيًا",
     reading:"جارٍ قراءة الرمز…", noCode:"لم نجد رمز QR في الصورة. حاول مرة أخرى وقرّب الكاميرا من الرمز.",
     takePhoto:"أرفق صورة الرمز من جهازك", demoScan:"تجربة بدون كاميرا", currency:"د.ك",
-    fs:"ملء الشاشة", reset:"البدء من جديد", langLabel:"English", close:"إغلاق", talk:"تحدّث إلى زيد",
+    fs:"ملء الشاشة", reset:"مسح المحادثة", langLabel:"English", close:"إغلاق", talk:"تحدّث إلى زيد",
     you:"أنت", nasser:"زيد", stop:"محطة", objNo:"رقم القطعة", price:"السعر", acquire:"للاقتناء",
     nasserLabel:"زيد · مساعد ذكي", typeHere:"اكتب سؤالك لزيد…", send:"إرسال", typedReply:"سؤال جميل! في هذه النسخة أجيب عن الأسئلة المقترحة فقط.", nasserMedium:"صورة رقمية تتحدث، ٢٠٢٦", nasserNote:"يرافق زوّار المعرض ويجيب عن أسئلتهم."
   },
@@ -2075,7 +2075,7 @@ const T = {
     camIdle:"Point the camera at the QR code and it will be read automatically",
     reading:"Reading the code…", noCode:"No QR code found in the photo. Try again, closer to the code.",
     takePhoto:"Attach a photo of the code", demoScan:"Try without a camera", currency:"KWD",
-    fs:"Full screen", reset:"Start over", langLabel:"العربية", close:"Close", talk:"Talk to Zaid",
+    fs:"Full screen", reset:"Clear the chat", langLabel:"العربية", close:"Close", talk:"Talk to Zaid",
     you:"You", nasser:"Zaid", stop:"Stop", objNo:"Object no.", price:"Price", acquire:"Available",
     nasserLabel:"Zaid · Smart assistant", typeHere:"Type your question for Zaid…", send:"Send", typedReply:"Great question! In this version I answer the suggested questions only.", nasserMedium:"Speaking digital portrait, 2026", nasserNote:"Accompanies visitors and answers their questions."
   }
@@ -3587,7 +3587,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) stopS
 
 function reset(){
   closeSheet(true); clearTimeout(thinkT); stopSpeaking(); stopListening();
-  S.cols=[{id:"fav", name:"", items:[]}]; saveCols(); syncSaved(); refreshAddButtons(); S.activeQ=-1; setBadge(false);
+  S.activeQ=-1; setBadge(false);
   $$("[data-thread]").forEach(th => { th.dataset.seen = 0; th._parts = null; });   // a fresh start rebuilds everything
   S.history=[{type:"welcome"}]; renderQuestions(); renderControls(); renderThread();
   document.dispatchEvent(new CustomEvent("ihsan:reset"));
@@ -4212,7 +4212,6 @@ addEventListener("load", () => {
 <!-- زيد الأطفال -->
 <link rel="stylesheet" href="kids/kids.css">
 <script src="kids/kids-data.js"></script>
-<script src="kids/kids-voice.js"></script>
 <script src="kids/kids-morph.js"></script>
 <script src="kids/kids-world.js"></script>
 <script src="kids/kids.js"></script>

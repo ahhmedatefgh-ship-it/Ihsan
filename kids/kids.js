@@ -38,7 +38,7 @@ star:{qr:"58-C",im:"p-58c",bg:"#e1dfde",g:"tile",n:["بلاطة نجمية","Sta
 const OB = {lamp:"o-5g", candle:"o-115m", finial:"o-307m", rahle:"o-147w", kilga:"o-11s", fount:"o-25s", cap:"o-80s", arch:"o-559c", star:"o-58c", rug:"o-6r", saff:"o-34r", door:"o-135w", mash:"o-51w"}, HANG = ["rug","saff","mash","iznik","star","arch","fount"], cut = id => U(OB[id] ? K + OB[id] + ".webp" : P[id].im);
 const ids = Object.keys(P), src = p => U(p.root ? p.im : K + p.im + ".webp");
 
-const G = [["guess",["خمّن القطعة","Guess the piece"],["اسمع وصفي واختر من ثلاث قطع","Hear my clue and pick from three"],"p-58c"],
+const G = [["guess",["خمّن القطعة","Guess the piece"],["اقرأ وصفي واختر من ثلاث قطع","Read my clue and pick from three"],"p-58c"],
 ["find",["اكتشف القطعة","Discover the piece"],["أزل التراب بيدك عن قطعة غامضة","Brush the sand off a mystery piece"],"p-307m"],
 ["build",["ركّب القطعة","Build the piece"],["أعد أجزاء القطعة إلى مكانها","Put the parts back in place"],"p-51w"],
 ["color",["لوّن القطعة","Colour the piece"],["أعط القطعة ألوانًا جديدة","Give the piece new colours"],"p-iz"]];
@@ -54,31 +54,19 @@ w1:["أحسنت!","Well done!"], w2:["عمل رائع جدًا!","Wonderful work
 tot:["مجموع نجومك","Your stars"], eB:["ركّبت القطعة كاملة.","You put the whole piece together."], eC:["هكذا تبدو القطعة بألوانك أنت.","This is the piece in your own colours."],};
 const got = n => L() ? `You collected ${n} star${n > 1 ? "s" : ""}.` : n === 1 ? "جمعت نجمة واحدة." : n === 2 ? "جمعت نجمتين." : `جمعت ${N(n)} نجوم.`;
 
-// what Zaid says over a game before it starts for the first time
-const HOW = {guess:["اسمع وصفي، ثم اختر القطعة الصحيحة.","Listen to my clue, then pick the right piece."], find:["أزل التراب بيدك لتعرف القطعة وقصتها.","Brush off the sand with your hand to find the piece and its story."],
+// the sentence over a game before it starts for the first time
+const HOW = {guess:["اقرأ وصفي، ثم اختر القطعة الصحيحة.","Read my clue, then pick the right piece."], find:["أزل التراب بيدك لتعرف القطعة وقصتها.","Brush off the sand with your hand to find the piece and its story."],
 build:["اسحب كل جزء إلى مكانه حتى تكتمل القطعة.","Drag each part to its place until the piece is complete."], color:["اختر لونًا، ثم المس القطعة لتلوّنها.","Pick a colour, then touch the piece to paint it."]};
 
-/* ---------- sound: Zaid's voice only, no effects (Atef) ---------- */
+/* ---------- no sound effects (Atef) ---------- */
 let mute = false; const no_ = () => {}, fx = {tap:no_, ok:no_, no:no_, win:no_, snap:no_};
 
 const el = document.createElement("section"); el.className = "kd glass dark"; el.hidden = true; el.setAttribute("aria-label", "زيد الأطفال"); document.body.appendChild(el);
-/* ---------- the voice: one audio element, unlocked by the first tap (iPhone) ----------
-   Game lines are short files (KD_VOICE) in Zaid's own natural voice; in the chat the app plays its own clips as they are.
-   The higher child's voice was taken out of the demo (Atef, 29 Dec). */
-const vo = new Audio(); vo.preload = "auto"; let queue = [], spoke = null;
-const VO = window.KD_VOICE || {}, vkeys = Object.keys(VO).sort((a, b) => b.length - a.length);
-const talking = on => el.classList.toggle("sp", on);
-const hush = () => { spoke = null; queue = []; vo.onended = null; vo.pause(); talking(false); if (window.speechSynthesis) speechSynthesis.cancel(); };
-const next = () => { const f = queue.shift(); if (!f){ talking(false); const c = spoke; spoke = null; c && c(); return; } quiet(); vo.src = U(K + "voice/" + f + ".mp3"); vo.muted = mute; vo.onended = next; const p = vo.play(); talking(true); p && p.catch(() => talking(false)); };
-let chain = false; function speak(t){ if (chain && !L() && !vo.paused && !vo.ended) queue = []; else hush(); const go_ = chain; chain = false; t = (t || "").trim(); if (!t) return;
-  if (L()){ const y = window.speechSynthesis, v = y && y.getVoices().find(v => /^en/i.test(v.lang)); if (!v || mute) return; const u = new SpeechSynthesisUtterance(t); u.voice = v; y.speak(u); return; }
-  while (t){ const k = vkeys.find(k => t.startsWith(k)); if (!k) break; queue.push(VO[k]); t = t.slice(k.length).trim(); } if (go_ && !vo.paused && !vo.ended) return; next(); }
-const SIL = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
-const unlock = () => { vo.src = SIL; const p = vo.play(); p && p.catch(() => {}); };
+/* ---------- sound ----------
+   Young Zaid has no voice of his own: no recording was given for him, so his screens and games are text only (Atef, 29 Dec).
+   The only sound here is the app's own clips of Zaid, in the chat. Nothing is generated. */
 const nv = $("#nvideo");
 const appMute = () => { const b = $('[data-a="mute"]'); return !!b && b.getAttribute("aria-pressed") === "true"; }, kidsOn = () => R.classList.contains("kids");
-// only one of them speaks at a time: a clip in the chat ends a game line
-nv.addEventListener("playing", () => { if (kidsOn() && !vo.paused) hush(); });
 
 /* ---------- the panel: stands exactly where the chat stands; on phones a game fills the screen ---------- */
 document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="kdArch" clipPathUnits="objectBoundingBox"><path d="M.5 0C.55 .055 .64 .075 .75 .11C.9 .155 1 .2 1 .33V.95Q1 1 .93 1H.07Q0 1 0 .95V.33C0 .2 .1 .155 .25 .11C.36 .075 .45 .055 .5 0Z"/></clipPath></svg>');
@@ -88,7 +76,7 @@ const hard = false; let stars = {}, total = 0, screen_ = "", timers = [], turn =
 let stream = null, raf = 0, hold = false, demo = null, gate = Promise.resolve(), open_ = () => {}, again_ = null;
 const camOff = () => { cancelAnimationFrame(raf); if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } };
 const later = (f, ms) => { const t = turn; timers.push(setTimeout(() => t === turn && f(), ms)); };
-const clear = keepVo => { timers.forEach(clearTimeout); timers = []; turn++; redraw = null; again_ = null; hold = false; el.classList.remove("kd-fog"); camOff(); if (!keepVo) hush(); };
+const clear = () => { timers.forEach(clearTimeout); timers = []; turn++; redraw = null; again_ = null; hold = false; el.classList.remove("kd-fog"); camOff(); };
 const big = () => hard;
 const top_ = () => { let y = 0; for (let n = $(".talk"); n; n = n.offsetParent) y += n.offsetTop; return y; };
 const mid = () => ["guess", "find", "end"].includes(screen_);
@@ -115,7 +103,7 @@ let rz; const replace_ = () => { place(); clearTimeout(rz); rz = setTimeout(() =
 addEventListener("resize", replace_); addEventListener("load", place); if (window.ResizeObserver) new ResizeObserver(place).observe($(".talk"));
 
 const tbs = document.createElement("button"), tba = document.createElement("button"); tbs.className = tba.className = "tb glass kd-tb"; tba.classList.add("age"); $(".top .tools").append(tbs, tba);
-const setMute = v => { mute = v; vo.muted = v; if (v && window.speechSynthesis) speechSynthesis.cancel(); $$('[data-k="snd"]').forEach(b => { b.innerHTML = v ? I.off : I.on; b.setAttribute("aria-pressed", !v); }); };
+const setMute = v => { mute = v; $$('[data-k="snd"]').forEach(b => { b.innerHTML = v ? I.off : I.on; b.setAttribute("aria-pressed", !v); }); };
 tbs.dataset.k = "snd"; tbs.onclick = () => { if (screen_ === "chat") $('[data-a="mute"]').click(); else setMute(!mute); fx.tap(); }; let hintT = 0, hintK = ""; const ageT = () => { const k = kidsOn() ? "k" : "a"; tba.setAttribute("aria-label", T(S.chg)); tba.removeAttribute("title"); $$("b", tba).forEach(m => m.classList.toggle("me", m.dataset.f === k)); };
 tba.innerHTML = `<b data-f="a"><img src="${U("zaid-face.webp")}" alt=""></b><b data-f="k"><img src="${U("zaid-young-face.webp")}" alt=""></b>`; ageT();
 // twice, never all the time (Atef: no constant motion): when a Zaid arrives, and once more half a minute later
@@ -157,12 +145,12 @@ const flow = () => { const f = from, u = bub, s = soft; from = bub = null; soft 
   if (t + l + b + r > 4) el.animate([{clipPath:`inset(${t}px ${r}px ${b}px ${l}px round 24px)`}, {clipPath:"inset(0px 0px 0px 0px round 24px)"}], {duration:420, easing:"cubic-bezier(.2,.8,.2,1)"}); };
 function draw(body, title){ keep();
   tbs.innerHTML = mute ? I.off : I.on; tbs.setAttribute("aria-label", T(S.snd)); tba.setAttribute("aria-label", T(S.chg)); tba.title = T(S.chg);
-  el.innerHTML = (title ? `<div class="kd-top"><button class="kd-ib bk" data-k="menu" aria-label="${T(S.back)}">${I.back}</button><div class="nm"><b>${title}</b></div><span class="kd-bars" aria-hidden="true"><i></i><i></i><i></i></span><button class="kd-ib" data-k="snd" aria-label="${T(S.snd)}" aria-pressed="${!mute}">${mute ? I.off : I.on}</button></div>` : "") + body;
-  $$("[data-k]", el).forEach(b => b.onclick = () => { if (b.dataset.k === "snd"){ setMute(!mute); fx.tap(); } else { fx.tap(); menu(); } });
+  el.innerHTML = (title ? `<div class="kd-top"><button class="kd-ib bk" data-k="menu" aria-label="${T(S.back)}">${I.back}</button><div class="nm"><b>${title}</b></div></div>` : "") + body;
+  $$("[data-k]", el).forEach(b => b.onclick = () => { fx.tap(); menu(); });
   place(); fitSc(); flow();
 }
 const tie = t => (t || "").replace(/ (\S+)$/, "\u00a0$1");   // the last two words stay together
-const say = t => { const s = $(".kd-say", el); if (!s) return; s.textContent = tie(t); s.classList.remove("in"); void s.offsetWidth; s.classList.add("in"); speak(t); };
+const say = t => { const s = $(".kd-say", el); if (!s) return; s.textContent = tie(t); s.classList.remove("in"); void s.offsetWidth; s.classList.add("in"); };
 const gt = k => T(G.find(g => g[0] === k)[1]);
 const quiet = () => { const v = $("#nvideo"); if (v && !v.paused){ try{ v.pause(); }catch(e){} } };
 
@@ -201,7 +189,7 @@ function ask(){
   pop.innerHTML = `<div class="kd-card glass dark" role="dialog" aria-modal="true" aria-labelledby="kdH"><h2 id="kdH">${T(S.hello)}</h2><p>${T(S.helloP)}</p><div class="kd-two">
     <button data-age="kid"><span class="im"><img src="${U("zaid-young.webp")}" alt=""></span><b>${T(S.kid)}</b></button><button data-age="adult"><span class="im"><img src="${U("nasser-still.webp")}" alt=""></span><b>${T(S.adult)}</b></button></div></div>`;
   pop.hidden = false; requestAnimationFrame(() => pop.classList.add("on")); setTimeout(() => { const b = $("button", pop); b && b.focus({preventScroll:true}); }, 60);
-  $$("[data-age]", pop).forEach(b => b.onclick = () => { fx.tap(); unlock(); if (b.dataset.age === "kid") return askVisit(); shut(); if (b.dataset.age === "adult"){ close(); R.classList.add("kd-adult"); ageT(); } });
+  $$("[data-age]", pop).forEach(b => b.onclick = () => { fx.tap(); if (b.dataset.age === "kid") return askVisit(); shut(); if (b.dataset.age === "adult"){ close(); R.classList.add("kd-adult"); ageT(); } });
 }
 // under 16: a school trip plays as two teams, a regular visit as one child
 let trip = false, teams = [0, 0], tm = 0, seen = new Set();
@@ -209,7 +197,7 @@ function askVisit(){ const c = $(".kd-card", pop);
   c.innerHTML = `<h2 id="kdH">${T(S.visit)}</h2><p>${T(S.visitP)}</p><div class="kd-two">${[["school", "bus"], ["normal", "tic"]].map(([k, i]) => `<button data-visit="${k}"><span class="im"><svg viewBox="0 0 120 96" aria-hidden="true">${KD_IC[i]}</svg></span><b>${T(S[k])}</b></button>`).join("")}</div>`;
   if (!still()) [...c.children].forEach((e, i) => e.animate([{opacity:0, translate:"0 12px"}, {opacity:1, translate:"0 0"}], {duration:360, delay:i * 60, easing:"ease-out", fill:"backwards"}));
   $("button", c).focus({preventScroll:true});
-  $$("[data-visit]", c).forEach(b => b.onclick = () => { fx.tap(); unlock(); trip = b.dataset.visit === "school"; shut(); R.classList.remove("kd-adult"); child(); }); }
+  $$("[data-visit]", c).forEach(b => b.onclick = () => { fx.tap(); trip = b.dataset.visit === "school"; shut(); R.classList.remove("kd-adult"); child(); }); }
 function shut(){ pop.classList.remove("on"); setTimeout(() => { if (!pop.classList.contains("on")) pop.hidden = true; }, 320); }
 pop.addEventListener("keydown", e => { if (e.key !== "Tab") return; const b = $$("button", pop); e.preventDefault(); b[(b.indexOf(document.activeElement) + 1) % b.length].focus(); });
 /* One continuous change between the two portraits. KD_MORPH maps every point of adult Zaid (face, headdress, shoulders, hands)
@@ -238,7 +226,7 @@ const morph = (() => { let run = 0;
       const step = n => { if (me !== run) return; t0 = t0 || n; const p = Math.min(1, (n - t0) / DUR), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; set(young ? e : 1 - e); if (p < 1) return requestAnimationFrame(step);
         if (young) swap(); R.classList.remove("kd-hold"); cv.style.opacity = 0; setTimeout(() => cv.remove(), 320); uncut(); done && done(); };
       requestAnimationFrame(step); }, 300); }; })();
-function child(){ if (kidsOn()){ total = 0; teams = [0, 0]; tm = 0; seen = new Set(); menu(); return; } const me = ++chg; clear(); stars = {}; total = 0; teams = [0, 0]; tm = 0; seen = new Set(); quiet(); screen_ = "menu"; R.classList.add("kd-turn"); speak(T(S.turn));
+function child(){ if (kidsOn()){ total = 0; teams = [0, 0]; tm = 0; seen = new Set(); menu(); return; } const me = ++chg; clear(); stars = {}; total = 0; teams = [0, 0]; tm = 0; seen = new Set(); quiet(); screen_ = "menu"; R.classList.add("kd-turn");
   const cap = () => { if (me !== chg || kidsOn()) return; state("home"); el.innerHTML = `<p class="kd-cap">${T(S.turn)}</p>`; place(); }; if (still()) cap(); else setTimeout(cap, 320);
   swapCards(true, 250);
   morph(true, () => R.classList.add("kids"), () => { if (me !== chg) return; const c = $(".kd-cap", el), go = () => { if (me !== chg) return; R.classList.remove("kd-turn"); menu(true); }; if (!c || still()) return go(); fade([c], 1, 0, 260); setTimeout(go, 270); }); }
@@ -259,21 +247,20 @@ const setWords = () => { const d = L() ? 1 : -1, wd = t => t.getComputedTextLeng
     else { const n = k === "build" ? 3 : 2, w = [...Array(n)].map((_, i) => wd($(".l" + i, b))), W = w.reduce((p, q) => p + q), c = k === "color" ? 100 - d * 13 : 100; let x = c - d * W / 2; w.forEach((q, i) => { X(b, ".l" + i, x + d * q / 2); x += d * q; }); if (k === "color") $(".bp", b).setAttribute("transform", `translate(${x + d * 9} 59) rotate(${d * 14}) scale(.86)`); }
     const q = $(".kd-wd", b), g = q.parentNode, bb = q.getBBox(); if (bb.width) g.setAttribute("transform", `translate(${(100 - bb.x - bb.width / 2).toFixed(1)} 0)`); }); };
 function menu(first){ if (screen_ === "chat") quiet();
-  soft = screen_ === "chat"; const said = first && !vo.paused && !vo.ended;
-  { const g = !el.hidden && !["menu", "chat", ""].includes(screen_); clear(said); bub = g && !matchMedia("(prefers-reduced-motion:reduce)").matches ? {open:false, cv:$$("canvas", el)} : null; } screen_ = "menu"; state("home"); cardsOn(); tabsOn();
+  soft = screen_ === "chat";
+  { const g = !el.hidden && !["menu", "chat", ""].includes(screen_); clear(); bub = g && !matchMedia("(prefers-reduced-motion:reduce)").matches ? {open:false, cv:$$("canvas", el)} : null; } screen_ = "menu"; state("home"); cardsOn(); tabsOn();
   draw(`${trip ? `<div class="kd-hd tr">${chip(0)}<p class="kd-hey">${T(S.turnOf)}${T(S.team[tm])}</p>${chip(1)}</div>` : `<div class="kd-hd"><p class="kd-hey">${T(S.pick)}</p>${total ? score() : ""}</div>`}<div class="kd-ws">${G.map(([k, n, d]) => `<button class="kd-w" data-g="${k}" aria-label="${T(n)}. ${T(d)}"><svg viewBox="0 0 200 150" direction="${L() ? "ltr" : "rtl"}"><g>${word(k)}</g></svg></button>`).join("")}</div><div class="kd-cds">${cards()}</div>`);
   bindCards(el); setWords(); if (first) arrive([$(".kd-hd", el), ...$$(".kd-w", el), ...$$(".kd-cds .kd-cd", el)], 0, 80); if (document.fonts) document.fonts.load('800 80px "KdBaloo"', L() ? "Guess" : "خمن").then(() => { fitSc(); if (screen_ === "menu") setWords(); }).catch(() => {});
   const B = $$("[data-g]", el); let busy = false, i = 0;
-  B.forEach(b => b.onclick = () => { if (busy) return; busy = true; B.forEach(x => x.classList.remove("idle")); b.classList.add("go"); fx.ok(); speak(T(G.find(g => g[0] === b.dataset.g)[1]) + "!"); later(() => play(b.dataset.g, true), 620); });   // the name of the game is heard to its end
+  B.forEach(b => b.onclick = () => { if (busy) return; busy = true; B.forEach(x => x.classList.remove("idle")); b.classList.add("go"); fx.ok(); later(() => play(b.dataset.g, true), 620); });
   // a small wave, one word after another, shows they can be touched
   const wave = () => { if (busy) return; const b = B[i++ % B.length]; b.classList.add("idle"); later(() => b.classList.remove("idle"), 950); later(wave, 1900); }; later(wave, 1400);
-  if (!said) speak(T(S.pick));
 }
 /* Before a game starts for the first time: everything is blurred but the place to play in, a hand shows what to do there,
-   Zaid says it, and the game starts by itself (or at a touch). */
+   one sentence says it, and the game starts by itself (or at a touch). */
 const HAND = '<svg class="kd-hn" viewBox="0 0 48 58" aria-hidden="true"><path d="M20 4c3.500 0 5.500 2.500 5.500 5.500V24l12 3c4 1 6 4 5 8l-2 11c-1 5-4 8-9 8H21c-4 0-6-2-8-5L5 38c-2-4 2-7 5.500-5l4 3V9.500C14.500 6.500 16.500 4 20 4Z" fill="#FFF7E6" stroke="#0F4A48" stroke-width="3" stroke-linejoin="round"/><path d="M27 36v8M33 37v7" stroke="#0F4A48" stroke-width="2.500" stroke-linecap="round" opacity=".5"/></svg>';
 function intro(k){ const me = turn, t0 = performance.now(), LP = 3400; let done = false;
-  const start = () => { if (done || me !== turn) return; done = true; seen.add(k); hold = false; el.classList.remove("kd-fog"); again_ = null; hush(); $(".kd-body", el).inert = false; const o = $(".kd-in", el); if (o){ o.style.pointerEvents = "none"; still() ? o.remove() : (o.animate([{opacity:1}, {opacity:0}], {duration:380, easing:"ease", fill:"both"}).onfinish = () => o.remove()); } open_(); if (k === "guess") later(() => speak($(".kd-say", el).textContent.replace(/\u00a0/g, " ")), 300); };
+  const start = () => { if (done || me !== turn) return; done = true; seen.add(k); hold = false; el.classList.remove("kd-fog"); again_ = null; $(".kd-body", el).inert = false; const o = $(".kd-in", el); if (o){ o.style.pointerEvents = "none"; still() ? o.remove() : (o.animate([{opacity:1}, {opacity:0}], {duration:380, easing:"ease", fill:"both"}).onfinish = () => o.remove()); } open_(); };
   const build_ = first => { const old = $(".kd-in", el); old && old.remove(); $(".kd-body", el).inert = true;
     const B = el.getBoundingClientRect(), bw = el.clientLeft, W = el.clientWidth, H = el.clientHeight, top = $(".kd-top", el).offsetTop + $(".kd-top", el).offsetHeight + 1, rel = e => { const b = e.getBoundingClientRect(); return [b.left - B.left - bw, b.top - B.top - bw - top, b.width, b.height]; };
     const un = a => { const x = Math.min(...a.map(q => q[0])), y = Math.min(...a.map(q => q[1])); return [x, y, Math.max(...a.map(q => q[0] + q[2])) - x, Math.max(...a.map(q => q[1] + q[3])) - y]; }, pad = (q, p) => [q[0] - p, q[1] - p, q[2] + 2 * p, q[3] + 2 * p];
@@ -293,11 +280,11 @@ function intro(k){ const me = turn, t0 = performance.now(), LP = 3400; let done 
     if (hd) loop(hand(), hd); o.onclick = () => { fx.tap(); start(); };
     if (first && !still()) o.animate([{opacity:0}, {opacity:1}], {duration:420, easing:"ease", fill:"backwards"}); if (first) kb.focus({preventScroll:true}); };
   const go2 = () => { if (me !== turn) return; build_(true); again_ = () => build_(false);
-    const end_ = () => later(start, Math.max(1000, LP + 900 - (performance.now() - t0))); if (L()) later(end_, 4200); speak(T(HOW[k])); if (!L() && !vkeys.some(v => HOW[k][0].startsWith(v))) later(end_, 3600); else if (!L()){ spoke = end_; later(() => { if (spoke === end_){ spoke = null; end_(); } }, 11000); } };
+    const end_ = () => later(start, Math.max(1000, LP + 900 - (performance.now() - t0))); later(end_, 4200); };
   // the photo of the colouring game is read first
   const wait = n => k === "color" && !demo && n < 30 ? later(() => wait(n + 1), 100) : go2(); wait(0); }
-function play(k, at){ clear(!!at); chain = !!at; quiet(); screen_ = k; last = k; cardsOn(); hold = !!HOW[k] && !seen.has(k); demo = null; gate = new Promise(r => { open_ = r; }); if (!hold) open_(); bub = at ? {open:true, co:coGhost()} : null; keepState("game"); ({guess, find, build, color, world, box})[k](); cardsOn(); if (hold) later(() => intro(k), at && !still() ? 480 : 260); }
-const shell = (k, line, body) => { draw(`<div class="kd-sb"><span class="kd-f"><img src="${U("zaid-young-face.webp")}" alt=""></span><p class="kd-say in" aria-live="polite">${tie(line)}</p></div><div class="kd-body kd-b-${k}">${body}</div>`, gt(k)); const n = $(".kd-r", el); n && $(".kd-top .nm", el).after(n); if (!hold) speak(line); };
+function play(k, at){ clear(); quiet(); screen_ = k; last = k; cardsOn(); hold = !!HOW[k] && !seen.has(k); demo = null; gate = new Promise(r => { open_ = r; }); if (!hold) open_(); bub = at ? {open:true, co:coGhost()} : null; keepState("game"); ({guess, find, build, color, world, box})[k](); cardsOn(); if (hold) later(() => intro(k), at && !still() ? 480 : 260); }
+const shell = (k, line, body) => { draw(`<div class="kd-sb"><span class="kd-f"><img src="${U("zaid-young-face.webp")}" alt=""></span><p class="kd-say in" aria-live="polite">${tie(line)}</p></div><div class="kd-body kd-b-${k}">${body}</div>`, gt(k)); const n = $(".kd-r", el); n && $(".kd-top .nm", el).after(n); };
 const rounds = (r, g) => `<div class="kd-r" role="img" aria-label="${T(S.round)} ${N(Math.min(r, 2) + 1)}">${[0,1,2].map(i => star(g[i] == null, i)).join("")}</div>`;   // one star for every round played
 // a piece on a light card with its name; choosing it draws a ring inside its own edge, so it never covers its neighbours (Atef)
 const pcard = (id, i, x = "", lb = T(P[id].n)) => `<button class="kd-cr ${x}" data-c="${id}" style="--i:${i}"><span class="kd-ph"><img decoding="sync" src="${cut(id)}" alt="" draggable="false"></span><b>${lb}</b><i class="ck">${I.yes}</i></button>`;
@@ -310,7 +297,7 @@ const chip = i => `<span class="kd-sc t${i}${i === tm ? " on" : ""}" role="img" 
 function end(k, n, max, art, line){
   clear(); screen_ = "end"; stars[k] = Math.max(stars[k] || 0, n); const was = total; total += n; if (trip){ teams[tm] += n; tm ^= 1; } fx.win(); soft = true;
   draw(`<div class="kd-e"><h2>${T(art ? S.w2 : S.w1)}</h2>${art ? '<div class="fr"></div>' : ""}<div class="ss" role="img" aria-label="${got(n)}">${Array.from({length:max}, (_, i) => star(i >= n, i)).join("")}</div><p>${line || got(n)}</p>${trip ? `<div class="kd-tot tr">${chip(0)}<span>${T(S.turnOf)}${T(S.team[tm])}</span>${chip(1)}</div>` : was ? `<div class="kd-tot">${T(S.tot)}${score()}</div>` : ""}</div><div class="kd-foot"><button class="kb g" data-x="o">${T(S.other)}</button><button class="kb" data-x="a">${T(S.again)}</button></div>`, gt(k));
-  if (art) $(".fr", el).append(art); later(() => speak(line || got(n)), 700);
+  if (art) $(".fr", el).append(art);
   $('[data-x="a"]', el).onclick = () => { fx.tap(); soft = true; play(k); }; $('[data-x="o"]', el).onclick = () => { fx.tap(); menu(); };
 }
 
@@ -431,9 +418,9 @@ const CARDS = [["where",["أين أنا؟","Where am I?"]],["scan",["امسح ق
 const cards = row_ => CARDS.filter(c => row_ || c[0] !== "games").map(([k, n]) => `<button class="kd-cd" data-kc="${k}"${k === "where" || k === "scan" ? ` data-a="${k}"` : ""}><svg viewBox="0 0 96 96" aria-hidden="true">${KD_IC[k]}</svg><b>${T(n)}</b></button>`).join("");
 const cardsOn = () => $$("[data-kc]").forEach(b => b.classList.toggle("on", b.dataset.kc === (screen_ === "chat" ? "mic" : ["world", "box"].includes(screen_) ? screen_ : "games")));
 // «أين أنا؟» is the app's own map (it opens over the screen the child is on) and «اسأل زيد» the app's own chat with its microphone, started inside the tap (iPhone asks for that)
-const card = k => { fx.tap(); if (k === "where" || k === "scan" || R.classList.contains("kd-turn")) return; if (k === "games"){ if (screen_ !== "menu"){ window.KD_APP && window.KD_APP.stopListening(); gm.onclick(); } return; } if (k === "mic"){ unlock(); chat(); const A = window.KD_APP; A && A.toggleMic(); return; }
+const card = k => { fx.tap(); if (k === "where" || k === "scan" || R.classList.contains("kd-turn")) return; if (k === "games"){ if (screen_ !== "menu"){ window.KD_APP && window.KD_APP.stopListening(); gm.onclick(); } return; } if (k === "mic"){ chat(); const A = window.KD_APP; A && A.toggleMic(); return; }
   const a = document.activeElement; a && a.matches("input,textarea") && a.blur(); if (screen_ === "chat"){ const A = window.KD_APP; A && A.stopListening(); }
-  if (R.classList.contains("kd-turn") || k === screen_ && screen_ === "world") return; const m = screen_ === "menu"; hush(); soft = !m; play(k, m); chain = false; };
+  if (R.classList.contains("kd-turn") || k === screen_ && screen_ === "world") return; const m = screen_ === "menu"; soft = !m; play(k, m); };
 // «امسح قطعة» opens the app's own scanner over the screen the child is on; only a piece that was found moves him to the chat, where Zaid tells about it
 const scanS = $("#scanSheet"), whS = $("#whereSheet"); let scanOn = false; new MutationObserver(() => { const on = scanS.classList.contains("on"), shut = scanOn && !on; scanOn = on; if (shut && kidsOn() && screen_ !== "chat" && $("#vf").classList.contains("found") && !(whS && whS.classList.contains("on"))) chat(); }).observe(scanS, {attributes:true, attributeFilter:["class"]});
 const bindCards = r => $$("[data-kc]", r).forEach(b => b.onclick = () => card(b.dataset.kc));
@@ -462,10 +449,9 @@ const HALL = {space:["ستجدها في قاعة جمال المكان، الق�
 tiles:["ستجدها في قاعة البلاط والخشب، القاعة الكبيرة يسار البهو.","You will find it in the Tiles and wood gallery, the large gallery on the left of the hall."],
 carpets:["ستجدها في قاعة السجاد، في الجناح الأيمن، خلف قاعة كتابة القرآن.","You will find it in the Carpets gallery, in the right wing, through the Qur'an gallery."]};
 const both = f => ({ar:f(0), en:f(1)});
-const whereIs = d => { const A = window.KD_APP; if (!A) return; unlock(); chat(); const me = turn; A.tell(both(i => i ? `Where is the ${d[0][1].toLowerCase()}?` : `أين أجد «${d[0][0]}»؟`), both(i => HALL[d[3]][i]), () => { if (me === turn && screen_ === "chat"){ speak(T(HALL[d[3]])); vo.muted = appMute(); } }); };
-// his voice here is not one of the app's clips: the app's mute button, its microphone and a new question must reach it too
-document.addEventListener("click", e => { if (!kidsOn() || screen_ !== "chat" || !e.target.closest) return; if (e.target.closest('[data-a="mute"]')) setTimeout(() => { if (mute !== appMute()) setMute(appMute()); vo.muted = mute; }, 30); else if (e.target.closest('[data-composer] button,[data-a="pause"]')) hush(); }, true);
-document.addEventListener("keydown", e => { if (e.key === "Enter" && kidsOn() && screen_ === "chat" && e.target.matches && e.target.matches("[data-composer] input")) hush(); }, true);
+const whereIs = d => { const A = window.KD_APP; if (!A) return; chat(); A.tell(both(i => i ? `Where is the ${d[0][1].toLowerCase()}?` : `أين أجد «${d[0][0]}»؟`), both(i => HALL[d[3]][i])); };
+// the app's own sound button and this one stay the same
+document.addEventListener("click", e => { if (kidsOn() && screen_ === "chat" && e.target.closest && e.target.closest('[data-a="mute"]')) setTimeout(() => { if (mute !== appMute()) setMute(appMute()); }, 30); }, true);
 
 function box(){
   sheet("bx_", T(CARDS[2][1]), `<canvas class="sp"></canvas><div class="stg shk" role="button" tabindex="0" aria-label="${T(["افتح الصندوق","Open the box"])}">${KD_BOX[0]}<i class="ray_"></i><img class="pc_" alt="">${KD_BOX[1]}</div><p class="hint_ kd-tx">${T(["المس الصندوق!","Touch the box!"])}</p><div class="bt_" aria-live="polite"><p class="n kd-tx"></p><p class="w kd-tx"></p><p class="t kd-tx"></p></div>`,
@@ -538,9 +524,9 @@ let rdy = 0; const whenReady = f => { clearInterval(rdy); let n = 0, seen = 0; c
 // the welcome on the chat screen, then the question
 const greet = () => { let n = 0; const t = setInterval(() => { if ((kidsOn() || R.classList.contains("kd-hold")) && ++n < 60) return; clearInterval(t);
   const A = window.KD_APP; try{ if (A && nv.paused && A.S.history.length < 2 && A.playClip(A.CLIPS.welcome)){ A.S.speaking = {msg:null, timer:null}; A.renderControls(); } }catch(e){ console.warn("welcome", e); } whenReady(ask); }, 100); };
-// «restart» = a new visitor: the WHOLE visit starts again (the opening, Zaid's welcome, the age question), from either Zaid (Atef, 29 Dec).
-// The page itself starts again: the touch that lifts the opening is also what lets him speak with his voice on an iPhone.
-document.addEventListener("ihsan:reset", () => { clearInterval(rdy); hush(); quiet(); const f = $(".field"), c = document.createElement("div"); c.className = "kd-new"; if (f) c.append(f.cloneNode(true)); document.body.append(c); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("on"))); setTimeout(() => location.reload(), still() ? 60 : 460); });
+// The ↺ button only clears, the visitor stays with the same Zaid (Atef, 29 Dec): adult = the chat (the app does it itself);
+// young Zaid = the chat and the stars. In the chat he stays in the chat; from a game he goes back to the games.
+document.addEventListener("ihsan:reset", () => { if (!kidsOn() || R.classList.contains("kd-turn")) return; quiet(); stars = {}; total = 0; teams = [0, 0]; tm = 0; if (screen_ === "chat") tabsOn(); else menu(); });
 document.addEventListener("ihsan:lang", () => { ageT(); dock(true); if (kidsOn()) tabsOn(); if (!pop.hidden) $("[data-visit]", pop) ? askVisit() : ask(); gmText(); if (el.hidden) return; screen_ === "menu" || screen_ === "end" ? menu() : play(screen_); });
 // wide screens: after the opening (raised hands, QR) he goes back to his place and says his welcome there too, then the question (Atef, 29 Dec).
 // The first touch on the opening also prepares that clip, so the browser lets him speak a few seconds later.

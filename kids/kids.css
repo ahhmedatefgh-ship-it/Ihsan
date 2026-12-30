@@ -102,9 +102,9 @@ html.kids #cartBtn{display:none!important}
 @media (max-width:899px) and (orientation:portrait),(max-width:899px) and (min-height:541px),(orientation:portrait) and (max-width:1100px){html.kd-chat .top .tools{position:relative}html.kd-chat .kd-gm{position:absolute!important;margin:0!important}}
 .kd-gm{display:none}html.kd-chat .kd-gm{display:flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;padding:0 16px!important;background:var(--gold)!important;color:var(--ink)!important;font-size:15px;order:-1;white-space:nowrap}
 .kd-gm svg{width:19px;height:19px}
-.kd-bars{display:none;align-items:center;gap:3px;height:20px}.kd.sp .kd-bars{display:flex}
-.kd-bars i{width:3px;height:16px;border-radius:3px;background:var(--cream);animation:kdbar .8s ease-in-out infinite alternate}.kd-bars i:nth-child(2){animation-delay:-.35s}.kd-bars i:nth-child(3){animation-delay:-.6s}
-@keyframes kdbar{from{transform:scaleY(.3)}}
+
+
+
 /* phones: a game takes the whole screen, like «أين أنا؟» */
 .kd.kd-phn{border-radius:20px;padding:14px 16px}
 .kd.kd-phn.full{border-radius:0;border:0;padding:calc(12px + var(--safe-t)) 16px calc(14px + var(--safe-b));background:radial-gradient(120% 60% at 50% 0,#14605a,#0b3f3d 60%,#082f31)!important}
@@ -130,7 +130,7 @@ html.kids #cartBtn{display:none!important}
 @media (max-width:400px){.kd.kd-phn.full .kd-top{gap:9px}.kd.kd-phn.full .kd-top b{font-size:18px}.kd.kd-phn .kd-foot .kb.g{font-size:15px;padding:0 8px}}
 /* home on wide screens: two by two as well, so the composer keeps its place under the games */
 .kd.home .kd-say{margin-top:8px;min-height:36px}
-.kd.kd-phn .kd-bars{display:none!important}.kd.sp .kd-f{animation:kdface 1.1s ease-in-out infinite alternate}@keyframes kdface{to{box-shadow:0 0 0 4px var(--gold)}}
+
 @media (max-width:400px){.kd.kd-phn:not(.full) .kd-top b{font-size:16.5px}.kd.kd-phn:not(.full) .kd-ib{width:36px;height:36px}.kd.kd-phn:not(.full) .kd-st{padding:0 10px}}
 .kd-gm svg{flex:none}
 html.kd-home .c-hint{display:none!important}
@@ -347,5 +347,3 @@ html.kd-turn [data-stage]>[data-voice],html.kd-back [data-stage]>[data-voice],ht
 html.kd-wide body .kd-tb.age:not(#q){margin-right:10px!important}
 /* «استعد» stands exactly in the middle of the chat's panel (Atef) */
 .kd.home.kd-cp{padding:0!important;display:grid!important;place-content:center;place-items:center}.kd.home.kd-cp>.kd-cap{margin:0!important;padding:0 18px!important;position:static!important;text-align:center}
-/* «restart»: the opening's own ground comes in softly before the page starts again */
-.kd-new{position:fixed;inset:0;z-index:400;opacity:0;transition:opacity .4s ease;background:#0d5f60;overflow:hidden}.kd-new.on{opacity:1}.kd-new .field{position:absolute!important;inset:0!important}
