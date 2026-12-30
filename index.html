@@ -2698,13 +2698,13 @@ const clipURL = src => encodeURI(A(src[lang]));
 let priming = false;
 // load the clip and start/stop it right inside the visitor's tap: browsers then allow it to play with sound afterwards
 function primeClip(src){
-  if (!video || !src || !src[lang]) return;
+  if (document.documentElement.classList.contains("kids") || !video || !src || !src[lang]) return;
   if (!video.currentSrc.endsWith(clipURL(src)) || video.src.indexOf(clipURL(src)) < 0) video.src = clipURL(src);
   video.muted = S.muted; priming = true;
   const p = video.play(); if (p && p.then) p.then(() => { if (priming){ video.pause(); video.currentTime = 0; } }).catch(() => {});
 }
 function playClip(src){
-  if (!video || !src || !src[lang]) return false;
+  if (document.documentElement.classList.contains("kids") || !video || !src || !src[lang]) return false;
   priming = false; video.classList.remove("live"); NV && NV.reset();
   if (video.src.indexOf(clipURL(src)) < 0) video.src = clipURL(src);
   video.muted = S.muted; video.currentTime = 0;     // always from the first frame, the still's pose

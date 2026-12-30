@@ -347,3 +347,5 @@ html.kd-turn [data-stage]>[data-voice],html.kd-back [data-stage]>[data-voice],ht
 html.kd-wide body .kd-tb.age:not(#q){margin-right:10px!important}
 /* «استعد» stands exactly in the middle of the chat's panel (Atef) */
 .kd.home.kd-cp{padding:0!important;display:grid!important;place-content:center;place-items:center}.kd.home.kd-cp>.kd-cap{margin:0!important;padding:0 18px!important;position:static!important;text-align:center}
+/* young Zaid is silent: no pause, no mute, no «Zaid is speaking» (listening to the child still shows) */
+html.kids [data-voice],html.kids [data-a="mute"],html.kids [data-a="pause"]{display:none!important}html.kids body.speaking [data-status]{visibility:hidden!important}

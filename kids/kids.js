@@ -59,14 +59,14 @@ const HOW = {guess:["اقرأ وصفي، ثم اختر القطعة الصحيح
 build:["اسحب كل جزء إلى مكانه حتى تكتمل القطعة.","Drag each part to its place until the piece is complete."], color:["اختر لونًا، ثم المس القطعة لتلوّنها.","Pick a colour, then touch the piece to paint it."]};
 
 /* ---------- no sound effects (Atef) ---------- */
-let mute = false; const no_ = () => {}, fx = {tap:no_, ok:no_, no:no_, win:no_, snap:no_};
+const no_ = () => {}, fx = {tap:no_, ok:no_, no:no_, win:no_, snap:no_};
 
 const el = document.createElement("section"); el.className = "kd glass dark"; el.hidden = true; el.setAttribute("aria-label", "زيد الأطفال"); document.body.appendChild(el);
 /* ---------- sound ----------
-   Young Zaid has no voice of his own: no recording was given for him, so his screens and games are text only (Atef, 29 Dec).
-   The only sound here is the app's own clips of Zaid, in the chat. Nothing is generated. */
+   Young Zaid is silent: no recording was given for him, so his screens, games and chat are text only, and he has no sound button (Atef, 29 and 31 Dec).
+   The app's own recordings belong to adult Zaid (index.html does not play them while <html> has the class «kids»). Nothing is generated. */
 const nv = $("#nvideo");
-const appMute = () => { const b = $('[data-a="mute"]'); return !!b && b.getAttribute("aria-pressed") === "true"; }, kidsOn = () => R.classList.contains("kids");
+const kidsOn = () => R.classList.contains("kids");
 
 /* ---------- the panel: stands exactly where the chat stands; on phones a game fills the screen ---------- */
 document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="kdArch" clipPathUnits="objectBoundingBox"><path d="M.5 0C.55 .055 .64 .075 .75 .11C.9 .155 1 .2 1 .33V.95Q1 1 .93 1H.07Q0 1 0 .95V.33C0 .2 .1 .155 .25 .11C.36 .075 .45 .055 .5 0Z"/></clipPath></svg>');
@@ -102,9 +102,8 @@ function place(){
 let rz; const replace_ = () => { place(); clearTimeout(rz); rz = setTimeout(() => { redraw && redraw(); again_ && again_(); }, 120); };
 addEventListener("resize", replace_); addEventListener("load", place); if (window.ResizeObserver) new ResizeObserver(place).observe($(".talk"));
 
-const tbs = document.createElement("button"), tba = document.createElement("button"); tbs.className = tba.className = "tb glass kd-tb"; tba.classList.add("age"); $(".top .tools").append(tbs, tba);
-const setMute = v => { mute = v; $$('[data-k="snd"]').forEach(b => { b.innerHTML = v ? I.off : I.on; b.setAttribute("aria-pressed", !v); }); };
-tbs.dataset.k = "snd"; tbs.onclick = () => { if (screen_ === "chat") $('[data-a="mute"]').click(); else setMute(!mute); fx.tap(); }; let hintT = 0, hintK = ""; const ageT = () => { const k = kidsOn() ? "k" : "a"; tba.setAttribute("aria-label", T(S.chg)); tba.removeAttribute("title"); $$("b", tba).forEach(m => m.classList.toggle("me", m.dataset.f === k)); };
+const tba = document.createElement("button"); tba.className = "tb glass kd-tb age"; $(".top .tools").append(tba);
+let hintT = 0, hintK = ""; const ageT = () => { const k = kidsOn() ? "k" : "a"; tba.setAttribute("aria-label", T(S.chg)); tba.removeAttribute("title"); $$("b", tba).forEach(m => m.classList.toggle("me", m.dataset.f === k)); };
 tba.innerHTML = `<b data-f="a"><img src="${U("zaid-face.webp")}" alt=""></b><b data-f="k"><img src="${U("zaid-young-face.webp")}" alt=""></b>`; ageT();
 // twice, never all the time (Atef: no constant motion): when a Zaid arrives, and once more half a minute later
 const hint = n => { clearTimeout(hintT); hintT = setTimeout(() => { if (!pop.hidden || R.classList.contains("kd-turn") || R.classList.contains("kd-back") || R.classList.contains("kd-hold") || R.classList.contains("kd-game")) return hint(n); tba.classList.add("say"); hintT = setTimeout(() => { tba.classList.remove("say"); if (n < 2) hintT = setTimeout(() => hint(2), 30000); }, 5000); }, 1200); };
@@ -144,7 +143,7 @@ const flow = () => { const f = from, u = bub, s = soft; from = bub = null; soft 
   const n = el.getBoundingClientRect(), t = Math.max(0, f.b.top - n.top), l = Math.max(0, f.b.left - n.left), b = Math.max(0, n.bottom - f.b.bottom), r = Math.max(0, n.right - f.b.right);
   if (t + l + b + r > 4) el.animate([{clipPath:`inset(${t}px ${r}px ${b}px ${l}px round 24px)`}, {clipPath:"inset(0px 0px 0px 0px round 24px)"}], {duration:420, easing:"cubic-bezier(.2,.8,.2,1)"}); };
 function draw(body, title){ keep();
-  tbs.innerHTML = mute ? I.off : I.on; tbs.setAttribute("aria-label", T(S.snd)); tba.setAttribute("aria-label", T(S.chg)); tba.title = T(S.chg);
+  tba.setAttribute("aria-label", T(S.chg)); tba.title = T(S.chg);
   el.innerHTML = (title ? `<div class="kd-top"><button class="kd-ib bk" data-k="menu" aria-label="${T(S.back)}">${I.back}</button><div class="nm"><b>${title}</b></div></div>` : "") + body;
   $$("[data-k]", el).forEach(b => b.onclick = () => { fx.tap(); menu(); });
   place(); fitSc(); flow();
@@ -164,7 +163,7 @@ const gmText = () => { gm.innerHTML = `<svg viewBox="0 0 96 96" aria-hidden="tru
 const tabs = document.createElement("div"); tabs.className = "kd-tabs"; tabs.setAttribute("role", "tablist"); document.body.append(tabs);
 const tabsOn = () => { const g = screen_ !== "chat", b = (k, i, t, on) => `<button role="tab" data-t="${k}" aria-selected="${on}"><svg viewBox="0 0 96 96" aria-hidden="true">${KD_IC[i]}</svg><span>${t}</span>${k === "g" && total && !trip ? `<em>${star(false)}${N(total)}</em>` : ""}</button>`;
   tabs.innerHTML = (g && trip ? `<div class="kd-tn">${chip(0)}<b>${T(S.turnOf)}${T(S.team[tm])}</b>${chip(1)}</div>` : "") + b("g", "games", T(S.games), g) + b("c", "mic", T(S.talk), !g); $$("button", tabs).forEach(x => x.onclick = () => { if (R.classList.contains("kd-turn")) return; if (x.dataset.t === "g"){ if (screen_ === "chat"){ window.KD_APP && window.KD_APP.stopListening(); gm.onclick(); } } else if (screen_ === "menu"){ fx.tap(); chat(); } }); };
-function chat(){ if (!kidsOn() || screen_ === "chat") return; clear(); bub = null; keep(); const old = from; from = null; screen_ = "chat"; cardsOn(); tabsOn(); gmText(); if (appMute() !== mute){ const b = $('[data-a="mute"]'); b && b.click(); } state("chat"); place(); dispatchEvent(new Event("resize")); if (old) leave_(old.g); if (!still()) fade([$(".talk .who"), $(".talk .thread")].filter(Boolean), 0, 1, 420, 60); }
+function chat(){ if (!kidsOn() || screen_ === "chat") return; clear(); bub = null; keep(); const old = from; from = null; screen_ = "chat"; cardsOn(); tabsOn(); gmText(); state("chat"); place(); dispatchEvent(new Event("resize")); if (old) leave_(old.g); if (!still()) fade([$(".talk .who"), $(".talk .thread")].filter(Boolean), 0, 1, 420, 60); }
 // asking anything (typing, the mic, a question card, the map, a tour, a scan) moves to the chat; the app then does the rest itself
 document.addEventListener("click", e => { if (kidsOn() && screen_ !== "chat" && e.target.closest && e.target.closest("[data-composer] button")) chat(); }, true);
 document.addEventListener("focusin", e => { if (kidsOn() && screen_ !== "chat" && e.target.closest && e.target.closest("[data-composer]") && e.target.matches("input,textarea")) chat(); }, true);
@@ -450,8 +449,6 @@ tiles:["ستجدها في قاعة البلاط والخشب، القاعة ال
 carpets:["ستجدها في قاعة السجاد، في الجناح الأيمن، خلف قاعة كتابة القرآن.","You will find it in the Carpets gallery, in the right wing, through the Qur'an gallery."]};
 const both = f => ({ar:f(0), en:f(1)});
 const whereIs = d => { const A = window.KD_APP; if (!A) return; chat(); A.tell(both(i => i ? `Where is the ${d[0][1].toLowerCase()}?` : `أين أجد «${d[0][0]}»؟`), both(i => HALL[d[3]][i])); };
-// the app's own sound button and this one stay the same
-document.addEventListener("click", e => { if (kidsOn() && screen_ === "chat" && e.target.closest && e.target.closest('[data-a="mute"]')) setTimeout(() => { if (mute !== appMute()) setMute(appMute()); }, 30); }, true);
 
 function box(){
   sheet("bx_", T(CARDS[2][1]), `<canvas class="sp"></canvas><div class="stg shk" role="button" tabindex="0" aria-label="${T(["افتح الصندوق","Open the box"])}">${KD_BOX[0]}<i class="ray_"></i><img class="pc_" alt="">${KD_BOX[1]}</div><p class="hint_ kd-tx">${T(["المس الصندوق!","Touch the box!"])}</p><div class="bt_" aria-live="polite"><p class="n kd-tx"></p><p class="w kd-tx"></p><p class="t kd-tx"></p></div>`,
